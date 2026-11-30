@@ -3,14 +3,35 @@ import { useState, useEffect } from 'react'
 import { sendLeadToCrm } from '../lib/crm'
 
 const WEB3FORMS_ACCESS_KEY = 'b8b6f2a1-68cd-4728-b1f9-b03aaf615900'
-const plotSizes = ['100 Sq. Yd.', '150 Sq. Yd.', '200 Sq. Yd.', '300 Sq. Yd.', 'Custom / Not Sure Yet']
+
+// Same values used in ContactForm.js so the CRM always receives consistent project names
+const PROJECTS = [
+  { value: 'Expressway Residency, Ghaziabad', label: 'Expressway Residency (Ghaziabad)' },
+  { value: 'Haute Golf Bungalows, Ghaziabad', label: 'Haute Golf Bungalows (Ghaziabad)' },
+  { value: 'Haute City 1st Avenue, Ghaziabad', label: 'Haute City 1st Avenue (Ghaziabad)' },
+  { value: 'Shri Dwarka City, Dholera', label: 'Shri Dwarka City (Dholera, Gujarat)' },
+  { value: 'Haute Pearl Residency, Vrindavan', label: 'Haute Pearl Residency (Vrindavan, UP)' },
+  { value: 'Haute Eden Valley, Shahpura', label: 'Haute Eden Valley (Shahpura, Jaipur)' },
+  { value: 'General Inquiry', label: 'General Inquiry' },
+]
+
+// Pre-select the project of the page the visitor is on (matches on the name before the first comma)
+const resolveProject = (name = '') => {
+  const key = name.split(',')[0].trim().toLowerCase()
+  const hit = PROJECTS.find((p) => p.value.split(',')[0].trim().toLowerCase() === key)
+  return hit ? hit.value : 'General Inquiry'
+}
 
 export default function LeadModal({ isOpen, onClose, triggerText = '', inline = false, projectName = 'General Inquiry' }) {
-  const [form, setForm] = useState({ name: '', email: '', mobile: '', plotSize: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', mobile: '', project: resolveProject(projectName) })
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [errors, setErrors] = useState({})
   const [serverError, setServerError] = useState('')
+
+  useEffect(() => {
+    setForm((f) => ({ ...f, project: resolveProject(projectName) }))
+  }, [projectName])
 
   useEffect(() => {
     if (isOpen && !inline) {
@@ -31,7 +52,7 @@ export default function LeadModal({ isOpen, onClose, triggerText = '', inline = 
     const e = {}
     if (!form.name.trim()) e.name = 'Name is required'
     if (!form.mobile.trim() || !/^\d{10}$/.test(form.mobile.replace(/\s/g, ''))) e.mobile = 'Enter a valid 10-digit mobile number'
-    if (!form.plotSize) e.plotSize = 'Please select a plot size'
+    if (!form.project) e.project = 'Please select a project'
     return e
   }
 
@@ -49,7 +70,7 @@ export default function LeadModal({ isOpen, onClose, triggerText = '', inline = 
         name: form.name,
         phone: form.mobile,
         email: form.email,
-        project: projectName,
+        project: form.project,
       }
 
       const [w3, crm] = await Promise.allSettled([
@@ -62,8 +83,7 @@ export default function LeadModal({ isOpen, onClose, triggerText = '', inline = 
           name: form.name,
           mobile: form.mobile,
           email: form.email,
-          project: projectName,
-          plotSize: form.plotSize,
+          project: form.project,
         }),
       ])
 
@@ -202,18 +222,18 @@ export default function LeadModal({ isOpen, onClose, triggerText = '', inline = 
             </div>
 
             <div>
-              <label style={labelStyle}>Plot Size</label>
+              <label style={labelStyle}>Project Name</label>
               <select
-                value={form.plotSize}
-                onChange={e => { setForm(f => ({ ...f, plotSize: e.target.value })); setErrors(er => ({ ...er, plotSize: '' })) }}
-                style={{ ...inputStyle, color: form.plotSize ? '#1e2a22' : '#9ca3af', appearance: 'none', cursor: 'pointer', border: `1.5px solid ${errors.plotSize ? '#f87171' : 'rgba(255,255,255,0.15)'}` }}
+                value={form.project}
+                onChange={e => { setForm(f => ({ ...f, project: e.target.value })); setErrors(er => ({ ...er, project: '' })) }}
+                style={{ ...inputStyle, color: form.project ? '#1e2a22' : '#9ca3af', appearance: 'none', cursor: 'pointer', border: `1.5px solid ${errors.project ? '#f87171' : 'rgba(255,255,255,0.15)'}` }}
               >
-                <option value="" disabled style={{ color: '#9ca3af' }}>Select plot size</option>
-                {plotSizes.map(size => (
-                  <option key={size} value={size}>{size}</option>
+                <option value="" disabled style={{ color: '#9ca3af' }}>Select project</option>
+                {PROJECTS.map(p => (
+                  <option key={p.value} value={p.value}>{p.label}</option>
                 ))}
               </select>
-              {errors.plotSize && <p style={{ color: '#f87171', fontSize: 11, marginTop: 4 }}>{errors.plotSize}</p>}
+              {errors.project && <p style={{ color: '#f87171', fontSize: 11, marginTop: 4 }}>{errors.project}</p>}
             </div>
 
             {serverError && (

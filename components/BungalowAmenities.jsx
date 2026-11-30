@@ -48,12 +48,12 @@ const features = [
     image: images.features.acre,
     Icon: IconLayout,
   },
-  {
-    title: "Plot-Only Option",
-    desc: "Prefer to design your own bungalow? Buy the plot alone at ₹27,000 per sq. yd. effective 20 November 2026.",
-    image: images.features.plotOnly,
-    Icon: IconKey,
-  },
+  // {
+  //   title: "Plot-Only Option",
+  //   desc: "Prefer to design your own bungalow? Buy the plot alone at ₹27,000 per sq. yd. effective 20 November 2026.",
+  //   image: images.features.plotOnly,
+  //   Icon: IconKey,
+  // },
   {
     title: "Low-Density Planning",
     desc: "Only 441 bungalows across 450 acres, so every home gets space, privacy and a sense of arrival.",

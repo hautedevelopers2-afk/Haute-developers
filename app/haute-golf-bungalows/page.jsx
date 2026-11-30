@@ -56,15 +56,11 @@ const faqs = [
   },
   {
     q: "What are the prices?",
-    a: "Plot-only is ₹27,000 per sq. yd. and the bungalow package is ₹34,000 per sq. yd., both effective 20 November 2026. Luxury bungalows start from ₹6.5 Cr and premium estate bungalows are ₹16 Cr. Please confirm final pricing with our team.",
+    a: "The bungalow package is ₹34,000 per sq. yd., effective 20 November 2026. Luxury bungalows start from ₹6.5 Cr and premium estate bungalows are ₹16 Cr. Please confirm final pricing with our team.",
   },
   {
     q: "What amenities are planned?",
-    a: "Amenities include an 18-hole golf course, lush greenery, wide roads, a 10,000 Sq. Yd. club house, private gardens, an artificial lake, a 5-star hotel and a dedicated maintenance area.",
-  },
-  {
-    q: "Can I buy only a plot?",
-    a: "Yes. A plot-only option is available at ₹27,000 per sq. yd. (effective 20 November 2026), so you can design your own bungalow.",
+    a: "Amenities include an 18 Golf Course, lush greenery, wide roads, a 10,000 Sq. Yd. club house, private gardens, an artificial lake, a 5-star hotel and a dedicated maintenance area.",
   },
   {
     q: `Who is developing ${PROJECT_NAME}?`,
@@ -78,7 +74,7 @@ const faqs = [
 export const metadata = {
   title: `Luxury Bungalows in Ghaziabad | ${PROJECT_NAME}`,
   description:
-    "471 luxury bungalows on 450 acres, Delhi–Meerut Expressway, Ghaziabad. Sizes from 1,536 to 5,682 Sq. Yd., plots from ₹27,000/sq yd. Book a site visit.",
+    "471 luxury bungalows on 450 acres, Delhi–Meerut Expressway, Ghaziabad. Sizes from 1,536 to 5,682 Sq. Yd. with an 18 Golf Course. Book a site visit.",
   keywords: [
     PROJECT_NAME,
     "luxury bungalows Ghaziabad",
@@ -87,7 +83,6 @@ export const metadata = {
     "first bungalow project in Delhi NCR",
     "golf course bungalows Ghaziabad",
     "customisable bungalows NCR",
-    "bungalow plots Ghaziabad",
     "independent bungalows Ghaziabad",
     "luxury villas Ghaziabad",
     "private garden bungalow NCR",
@@ -95,13 +90,12 @@ export const metadata = {
     "NE-3 Ghaziabad bungalows",
     "DME corridor bungalows",
     "Haute World Developers bungalows",
-    "luxury plots Delhi Meerut Expressway",
   ].join(", "),
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: `${PROJECT_NAME} – 471 Luxury Bungalows on the Delhi–Meerut Expressway`,
     description:
-      "450 acres, only 471 bungalows, with an 18-hole golf course, club house and private gardens. Sizes from 1,536 to 5,682 Sq. Yd. By Haute World Developers.",
+      "450 acres, only 471 bungalows, with an 18 Golf Course, club house and private gardens. Sizes from 1,536 to 5,682 Sq. Yd. By Haute World Developers.",
     url: PAGE_URL,
     siteName: "Haute World Developers",
     ...(images.og.startsWith("http")
@@ -123,7 +117,7 @@ export const metadata = {
     card: "summary_large_image",
     title: `${PROJECT_NAME} | Luxury Bungalows, Delhi–Meerut Expressway`,
     description:
-      "471 bungalows on 450 acres with an 18-hole golf course. Sizes from 1,536 to 5,682 Sq. Yd., plots from ₹27,000/sq yd.",
+      "471 bungalows on 450 acres with an 18 Golf Course. Sizes from 1,536 to 5,682 Sq. Yd.",
     ...(images.og.startsWith("http") ? { images: [images.og] } : {}),
   },
 };
@@ -165,8 +159,7 @@ const advantages = [
   "Launched as the first bungalow project in Delhi NCR",
   "Only 471 bungalows across 450 acres for a truly low-density estate",
   "Fully customisable bungalows, designed around your needs",
-  "18-hole golf course, club house, lake and 5-star hotel inside the estate",
-  "Sizes from 1,536 to 5,682 Sq. Yd., with a plot-only option",
+  "18 Golf Course, club house, lake and 5-star hotel inside the estate",
   "Delhi–Meerut Expressway (NE-3) address in Ghaziabad",
   "Transparent per sq. yd. pricing, clearly published",
   "Developed by Haute World Developers, delivering since 2011",
@@ -192,21 +185,19 @@ const proximityBullets = [
 ];
 
 const projectHighlights = [
-  { title: "450-Acre Bungalow Estate", body: "A single, master-planned 450-acre development on the Delhi–Meerut Expressway in Ghaziabad." },
-  { title: "Only 471 Bungalows", body: "A limited, low-density collection of independent bungalows, so privacy and space are never compromised." },
+  { title: "450-Acre Estate with Only 471 Bungalows", body: "A single, master-planned 450-acre development on the Delhi–Meerut Expressway in Ghaziabad, with a limited, low-density collection of independent bungalows so privacy and space are never compromised." },
   { title: "First Bungalow Project in Delhi NCR", body: "Launched by Haute World Developers as the first bungalow project of its kind in Delhi NCR." },
   { title: "Fully Customisable Bungalows", body: "Shape your bungalow around the way you live, with our team guiding you through the options." },
-  { title: "18-Hole Golf Course", body: "A golf course at the heart of the estate, so your daily view is green and open." },
+  { title: "18 Golf Course", body: "A golf course at the heart of the estate, so your daily view is green and open." },
   { title: "Sizes from 1,536 to 5,682 Sq. Yd.", body: "A wide range of sizes, so you can choose the footprint that fits your needs." },
-  { title: "Plot-Only Option", body: "Buy the plot alone and design your own bungalow, with transparent per sq. yd. pricing." },
   { title: "Expressway Frontage Location", body: "On the Delhi–Meerut Expressway (NE-3) near Hawa Hawai, with direct links to Delhi, Noida, Ghaziabad and Meerut." },
 ];
 
 /* Amenities — images supplied by client */
 const amenities = [
   {
-    title: "18-Hole Golf Course",
-    body: "A full 18-hole golf course at the heart of the estate, right outside your door.",
+    title: "18 Golf Course",
+    body: "A full 18 Golf Course at the heart of the estate, right outside your door.",
     image: "https://res.cloudinary.com/dpbitfczf/image/upload/v1794825039/Golf-Course_nlt7ia.webp",
   },
   {
@@ -429,7 +420,7 @@ export default function HauteBungalowsPage() {
             "@type": "RealEstateListing",
             name: `${PROJECT_NAME} – Luxury Bungalows on the Delhi–Meerut Expressway, Ghaziabad`,
             description:
-              "450-acre luxury bungalow project with 471 bungalows on the Delhi–Meerut Expressway (NE-3), Ghaziabad. Customisable bungalows, an 18-hole golf course, club house and private gardens, with sizes from 1,536 to 5,682 Sq. Yd. Developed by Haute World Developers.",
+              "450-acre luxury bungalow project with 471 bungalows on the Delhi–Meerut Expressway (NE-3), Ghaziabad. Customisable bungalows, an 18 Golf Course, club house and private gardens, with sizes from 1,536 to 5,682 Sq. Yd. Developed by Haute World Developers.",
             url: PAGE_URL,
             ...(images.og.startsWith("http") ? { image: images.og } : {}),
             address: {
@@ -587,9 +578,9 @@ export default function HauteBungalowsPage() {
                 }}
               >
                 Your bungalow is customisable, with sizes starting from 1,536
-                Sq. Yd. and going up to 5,682 Sq. Yd. You can also buy a plot
-                only and design your own home. Pricing is published openly per
-                sq. yd., with full guidance from site visit to registration.
+                Sq. Yd. and going up to 5,682 Sq. Yd. Pricing is published
+                openly per sq. yd., with full guidance from site visit to
+                registration.
               </p>
               <a href="#contact" className="btn-primary">
                 Register Interest &amp; Get a Callback →
@@ -962,9 +953,9 @@ export default function HauteBungalowsPage() {
                 increasingly seen as one of NCR&apos;s emerging luxury
                 addresses, helped by the 14-lane expressway, the NH-24 corridor
                 and the Namo Bharat RRTS link between Delhi, Ghaziabad and
-                Meerut. Large plots with private gardens are rare on this
-                corridor, and {PROJECT_NAME} brings them in a single planned
-                estate of just 471 bungalows.
+                Meerut. Independent bungalows with private gardens are rare on
+                this corridor, and {PROJECT_NAME} brings them in a single
+                planned estate of just 471 bungalows.
               </p>
               <p
                 style={{
@@ -974,9 +965,9 @@ export default function HauteBungalowsPage() {
                   marginBottom: "2rem",
                 }}
               >
-                Whether you want a customised bungalow or a plot to build on,
-                pricing is published per sq. yd., and our team guides you from
-                the first site visit to registration.
+                Whether you want a ready bungalow or one customised around your
+                needs, pricing is published per sq. yd., and our team guides
+                you from the first site visit to registration.
               </p>
               <blockquote
                 style={{

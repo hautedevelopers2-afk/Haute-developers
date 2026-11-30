@@ -17,7 +17,6 @@ export async function POST(req) {
       ...(body.email && { email: String(body.email).trim() }),
       ...(body.project && { detail1: String(body.project) }),
       ...(body.message && { detail2: String(body.message) }),
-      ...(body.plotSize && { detail3: String(body.plotSize) }),
       ...(body.source && { detail4: String(body.source) }),
     };
 

@@ -169,6 +169,7 @@ export default function ContactForm({ darkMode = false }) {
           >
             <option value="" style={darkMode ? { background: "#0d2f24" } : undefined}>Select a project</option>
             <option value="Expressway Residency, Ghaziabad" style={darkMode ? { background: "#0d2f24" } : undefined}>Expressway Residency (Ghaziabad)</option>
+            <option value="Haute Golf Bungalows, Ghaziabad" style={darkMode ? { background: "#0d2f24" } : undefined}>Haute Golf Bungalows (Ghaziabad)</option>
             <option value="Shri Dwarka City, Dholera" style={darkMode ? { background: "#0d2f24" } : undefined}>Shri Dwarka City (Dholera, Gujarat)</option>
             <option value="Haute Pearl Residency, Vrindavan" style={darkMode ? { background: "#0d2f24" } : undefined}>Haute Pearl Residency (Vrindavan, UP)</option>
             <option value="Haute Eden Valley, Shahpura" style={darkMode ? { background: "#0d2f24" } : undefined}>Haute Eden Valley (Shahpura, Jaipur)</option>
