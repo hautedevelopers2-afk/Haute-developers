@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: "What are the prices?",
-    a: "The bungalow package is ₹34,000 per sq. yd., effective 20 November 2026. Luxury bungalows start from ₹6.5 Cr and premium estate bungalows are ₹16 Cr. Please confirm final pricing with our team.",
+    a: "The bungalow package is ₹40,000 per sq. yd., effective 20 November 2026. Luxury bungalows start from ₹2.61 Cr and premium estate bungalows are ₹16 Cr. Please contact our team for the latest pricing and availability.",
   },
   {
     q: "What amenities are planned?",
