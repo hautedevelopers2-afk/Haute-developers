@@ -190,7 +190,18 @@
   gap: 1.6rem;
   position: sticky;
   top: 140px;
+  /* sidebar scrolls on its own when the cursor is over it */
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 4px 2px 2px; /* keeps card shadows from being clipped */
+  scrollbar-width: thin;
+  scrollbar-color: #c4c0b8 transparent;
 }
+.bd-sidebar > * { flex-shrink: 0; }
+.bd-sidebar::-webkit-scrollbar { width: 5px; }
+.bd-sidebar::-webkit-scrollbar-thumb { background: #c4c0b8; border-radius: 4px; }
+.bd-sidebar::-webkit-scrollbar-track { background: transparent; }
 
 .bd-sidebar-card {
   background: #fff;
@@ -341,7 +352,7 @@
 /* ── RESPONSIVE ───────────────────────────────────────────────────────────── */
 @media (max-width: 900px) {
   .bd-main { grid-template-columns: 1fr; gap: 2rem; }
-  .bd-sidebar { position: static; }
+  .bd-sidebar { position: static; max-height: none; overflow: visible; padding: 0; }
   .bd-article-body { padding: 1.8rem 1.4rem; }
   .bd-article-footer { padding: 1.2rem 1.4rem 1.5rem; }
   .bd-hero { padding: 110px 1.2rem 2rem; }
